@@ -1,0 +1,90 @@
+let session;
+const settings=fetch('connexion.json').then(r=>r.json());
+async function post(path,body,headers={}) {
+  const cfg=await settings;
+  const r=await fetch('http://127.0.0.1:'+cfg.port+path,{method:'POST',credentials:'omit',redirect:'error',headers:{Authorization:'Bearer '+cfg.token,...headers},body,signal:AbortSignal.timeout(10000)});
+  const data=await r.json();
+  if(!r.ok) throw Error(data.error || 'Écriture sur le Mac impossible.');
+  return data;
+}
+const command=(type,params)=>post('/video',JSON.stringify({type,...params}),{'Content-Type':'application/json'});
+function stop(s) {
+  if(s.recorder?.state==='recording') s.recorder.stop();
+}
+async function append(s,blob) {
+  for(let n=0;n<blob.size;n+=524288) {
+    const part=blob.slice(n,n+524288);
+    const headers={'X-Capture':s.id,'X-Offset':String(s.offset),'Content-Type':'application/octet-stream'};
+    try {await post('/capture',part,headers);}
+    catch {await post('/capture',part,headers);}
+    s.offset+=part.size;
+  }
+}
+function release(s) {
+  clearInterval(s.timer);
+  s.stream?.getTracks().forEach(t=>t.stop());
+  s.audio?.close().catch(()=>{});
+}
+async function finish(s) {
+  clearInterval(s.timer);
+  release(s);
+  try {
+    await s.pending;
+    await command('capture-end',{id:s.id,error:s.error || ''});
+  } catch { /* Le service récupère les morceaux déjà reçus si Brave disparaît. */ }
+  finally {if(session===s) session=null;}
+}
+async function begin(m) {
+  if(session) throw Error('Une capture TikTok est déjà ouverte.');
+  const s=session={key:m.key,tabId:m.tabId,offset:0,pending:Promise.resolve(),queued:0};
+  try {
+    const source={chromeMediaSource:'tab',chromeMediaSourceId:m.streamId};
+    s.stream=await navigator.mediaDevices.getUserMedia({audio:{mandatory:source},video:{mandatory:{...source,maxFrameRate:30,maxWidth:3840,maxHeight:2160}}});
+    if(s.left) throw Error('L’onglet a changé avant le début de l’enregistrement.');
+    s.audio=new AudioContext();
+    s.audio.createMediaStreamSource(s.stream).connect(s.audio.destination);
+    s.audio.resume().catch(()=>{});
+    const mimeType=['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+    if(!mimeType) throw Error('Cet enregistreur WebM est indisponible dans Brave.');
+    s.recorder=new MediaRecorder(s.stream,{mimeType,videoBitsPerSecond:7000000,audioBitsPerSecond:128000});
+    const result=await command('capture-start',{title:m.title,url:m.url});
+    s.id=result.id;
+    if(s.left) throw Error('L’onglet a changé avant le début de l’enregistrement.');
+    s.recorder.ondataavailable=({data})=>{
+      if(!data.size || s.error) return;
+      s.queued+=data.size;
+      s.pending=s.pending.then(()=>s.error ? undefined : append(s,data)).catch(e=>{
+        s.error=e.message;stop(s);
+      }).finally(()=>s.queued-=data.size);
+      if(s.queued>64*1024*1024) stop(s);
+    };
+    s.recorder.onstop=()=>finish(s);
+    s.recorder.onerror=()=>{s.error='Brave a interrompu la capture.';stop(s);};
+    s.stream.getVideoTracks()[0].addEventListener('ended',()=>stop(s));
+    s.recorder.start(1000);
+    let checking=false;
+    s.timer=setInterval(async()=>{
+      if(checking)return;
+      checking=true;
+      try {const r=await command('capture-control',{id:s.id});if(r.stop) stop(s);}
+      catch {stop(s);}
+      finally {checking=false;}
+    },900);
+  } catch(e) {
+    release(s);
+    if(s.id) await command('capture-end',{id:s.id,error:e.message}).catch(()=>{});
+    session=null;
+    throw e;
+  }
+}
+chrome.runtime.onMessage.addListener((m,sender,reply)=>{
+  if(m.target!=='recorder') return;
+  if(m.type==='leave') {
+    if(session?.tabId===m.tabId && (!m.key || m.key===session.key)) {session.left=true;stop(session);}
+    reply({ok:true});return;
+  }
+  if(m.type==='begin') {
+    begin(m).then(()=>reply({ok:true}),e=>reply({error:e.message}));
+    return true;
+  }
+});

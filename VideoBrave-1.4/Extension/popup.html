@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Vidéo Brave</title><link rel="stylesheet" href="style.css">
+<main><header><div class="mark" aria-hidden="true">↓</div><h1>Vidéo Brave</h1></header>
+<section class="settings"><h2>Vidéo ouverte</h2><p id="page">Lecture de l’onglet…</p>
+<details id="paste"><summary>Coller un lien TikTok</summary><form id="linkform"><label for="share">Lien copié depuis Partager</label><input id="share" type="url" required><button>Utiliser ce lien</button></form></details>
+<label for="quality">Qualité vidéo</label><select id="quality"><option value="max">Meilleure disponible</option><option value="1080">Jusqu’à 1080p</option><option value="720">Jusqu’à 720p</option></select>
+<label for="format">Format du fichier</label><select id="format"><option value="mp4">MP4</option><option value="mkv">MKV</option></select>
+<h3>Destination</h3><div class="destination"><span id="folder">Aucun dossier choisi</span><button id="choose">Choisir…</button></div>
+<details id="manual"><summary>Saisir un chemin</summary><form id="pathform"><label for="path">Chemin du dossier sur le Mac</label><input id="path" placeholder="~/Downloads" required><button>Enregistrer</button></form></details>
+<button id="start" disabled>↓ Ajouter aux téléchargements</button><button id="live" disabled>● Enregistrer le direct</button><p id="capturehint" hidden>La capture inclut l’image et le son de cet onglet. Mets le lecteur en plein écran pour masquer le chat.</p></section>
+<output id="notice" aria-live="polite"></output>
+<header class="listhead"><h2>Téléchargements</h2><button id="clear" hidden>Effacer l’historique</button></header><div id="jobs"></div></main><script src="url.js"></script><script src="popup.js"></script></html>

@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Vidéo Brave",
+  "version": "1.4.0",
+  "description": "Enregistrer la vidéo YouTube ou TikTok ouverte dans un dossier du Mac.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "offscreen",
+    "tabCapture"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Enregistrer la vidéo",
+    "default_icon": {
+      "16": "icone-16.png",
+      "32": "icone-32.png",
+      "48": "icone-48.png",
+      "128": "icone-128.png"
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr7sq+bKocwnm8NC9PIbav9GsVA7VqzCwVAcujenj4nhiTjEn2nYyFSWT7h3kytLtONXGnvn0+I9bU/iaEWGOYUdBP84ffWCEf5Mb+2iyNYTcK0GXsQGk6e9EnSO65C9VWOLWRdBGBJIp9J7P72emjPYBYlRU788v8BdU7/kwsLpAzwAg1YAZ4L9V5sHx4f45kjobevn6G9zY9SJVdZWuy/oWhzavCodT8ZKZUrZuQgZs9rePb1qJ0fDwhFPVLGD7uV7Sx3jCu0eYYNV6g7Dw1qYoGtzm87cYkWY9Mdx3vzNCKnlElDAjN5mkkkC3trVvoBVa09c9u5iBsHsEgok3hwIDAQAB",
+  "icons": {
+    "16": "icone-16.png",
+    "32": "icone-32.png",
+    "48": "icone-48.png",
+    "128": "icone-128.png"
+  },
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://m.tiktok.com/*",
+        "https://tiktok.com/*"
+      ],
+      "js": [
+        "feed.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "capture-worker.js"
+  }
+}
