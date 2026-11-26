@@ -1,11 +1,18 @@
 # Vidéo Brave 1.4 pour macOS
 
-## Installer la mise à jour depuis la version 1.2, 1.1 ou 1.0
+**La version 1.4 est complète.** Tu peux l’installer directement sur un Mac équipé de Brave. [Télécharger le ZIP d’installation](../VideoBrave-macOS-1.4.zip?raw=true)
 
-1. Décompresse entièrement le ZIP. Double-clique sur Installer.command dans le nouveau dossier VideoBrave-1.4. Utilise ton compte macOS habituel. Si le Terminal signale une erreur, conserve le message affiché.
-2. Attends « Connexion locale 1.4 vérifiée ». L’installateur vérifie Python 3, yt-dlp, FFmpeg et Deno et utilise Homebrew si une dépendance manque.
-3. Dans Brave, ouvre brave://extensions. Sur la carte Vidéo Brave, clique sur la flèche circulaire de rechargement. Vérifie que la carte affiche 1.4.0. Recharge les onglets TikTok déjà ouverts avec ⌘R pour activer la détection du fil. Si Brave demande une confirmation pour l’accès local, valide-la.
-4. Pour une première installation, active le mode développeur sur cette page puis choisis « Charger l’extension non empaquetée ». Avec ⌘⇧G, ouvre ~/Library/Application Support/VideoBrave/Extension et sélectionne ce dossier. Cette copie installée contient la configuration de connexion propre à ton Mac.
+## Première installation
+
+1. Décompresse le ZIP dans le Finder. Ouvre le dossier **VideoBrave-1.4** et double-clique sur **Installer.command**.
+2. Attends le message **« Connexion locale 1.4 vérifiée »**. Si une dépendance manque, l’installateur utilise Homebrew. Si le Terminal demande d’installer Homebrew, suis le [guide d’installation](../docs/INSTALLATION.md), puis relance **Installer.command**.
+3. Dans Brave, ouvre `brave://extensions`, active le **Mode développeur** et clique sur **Charger l’extension non empaquetée**.
+4. Appuie sur **⌘ ⇧ G**, colle `~/Library/Application Support/VideoBrave/Extension`, puis valide. Sélectionne ce dossier préparé par l’installateur.
+5. Vérifie que la carte **Vidéo Brave** affiche **1.4.0**. Épingle l’extension dans le menu en forme de pièce de puzzle. Si TikTok était déjà ouvert, recharge son onglet avec **⌘ R**.
+
+## Si tu utilises déjà une version précédente
+
+Termine les enregistrements en cours, décompresse la version 1.4 et lance **Installer.command**. Après la confirmation, ouvre `brave://extensions` et clique sur **↻** sur la carte **Vidéo Brave**. Accepte la permission de capture si Brave la demande, puis recharge les onglets TikTok ouverts avec **⌘ R**.
 
 ## Choisir un dossier
 
@@ -29,7 +36,7 @@ Laisse le Mac éveillé, avec assez d’espace pour l’enregistrement et sa con
 
 ## Fonctionnement et dépannage
 
-La version 1.4 utilise un service du compte macOS démarré à l’ouverture de session par launchd. Il écoute sur 127.0.0.1, avec un port et un secret générés à l’installation. Le dossier, la qualité et la liste 1.4 sont mémorisés pour ce compte Mac. La liste et les réglages de 1.0 restent dans l’ancien stockage de Brave. La mise à jour depuis 1.1 ou 1.2 reprend le même dossier, la qualité et l’historique. Depuis 1.0, sélectionne ton dossier une première fois. Tes vidéos déjà enregistrées restent dans leurs dossiers.
+La version 1.4 utilise un service du compte macOS démarré à l’ouverture de session par launchd. Il écoute sur 127.0.0.1, avec un port et un secret générés à l’installation. Le dossier, la qualité et la liste 1.4 sont mémorisés pour ce compte Mac. La liste et les réglages de 1.0 restent dans l’ancien stockage de Brave. La mise à jour depuis la 1.1, la 1.2 ou la 1.3 reprend le même dossier, la qualité et l’historique. Depuis 1.0, sélectionne ton dossier une première fois. Tes vidéos déjà enregistrées restent dans leurs dossiers.
 
 - « Le service ne répond pas » : relance l’installateur 1.4 et recharge ensuite la carte de l’extension. Si le test intégré échoue, le Terminal affiche le diagnostic. Le journal technique se trouve dans ~/Library/Application Support/VideoBrave/service.log.
 - Un disque externe doit être monté et accessible en écriture. Libère de l’espace si le transfert échoue pendant le téléchargement ou l’assemblage.
