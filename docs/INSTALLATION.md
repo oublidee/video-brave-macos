@@ -1,6 +1,14 @@
-# Installer Vidéo Brave 1.4
+# Installer Vidéo Brave sur macOS
 
-## Première installation
+## Version 1.5.1
+
+Pour une première installation, décompressez l’archive 1.5.1 puis lancez **Installer.command**. Si Vidéo Brave est déjà installée, terminez vos enregistrements avant de lancer l’installateur, puis rechargez l’extension dans Brave.
+
+[Guide complet 1.5.1](../VideoBrave-1.5.1/docs/INSTALLATION.md) · [Télécharger le ZIP d’installation](../VideoBrave-macOS-1.5.1.zip?raw=true)
+
+## Version 1.4
+
+### Première installation
 
 1. Utilisez Brave stable sur macOS. Téléchargez [VideoBrave-macOS-1.4.zip](../VideoBrave-macOS-1.4.zip?raw=true) et décompressez complètement l’archive dans le Finder. Si vous avez cloné ce dépôt, ouvrez directement son dossier `VideoBrave-1.4`.
 2. Dans ce dossier, double-cliquez sur **Installer.command** avec votre compte macOS habituel. Le Terminal affiche les étapes. Le script utilise les outils déjà installés et installe les dépendances manquantes via Homebrew. S’il demande Homebrew, suivez les instructions du [site officiel](https://brew.sh/fr/) puis relancez le script.
@@ -14,11 +22,11 @@
 
 6. Vérifiez que la carte affiche **Vidéo Brave 1.4.0**. Dans le menu en forme de pièce de puzzle, épinglez l’extension. Rechargez les onglets TikTok déjà ouverts avec **⌘ R**.
 
-## Mettre à jour une installation existante
+### Mettre à jour une installation existante
 
 Terminez les enregistrements en cours. Exécutez le nouvel **Installer.command**, attendez la confirmation, puis cliquez sur **↻** sur la carte de l’extension dans `brave://extensions`. Validez les nouvelles permissions de capture si Brave le demande. Depuis les versions 1.1 à 1.3, le service reprend le dossier, les réglages et l’historique. Depuis la 1.0, choisissez à nouveau le dossier de destination.
 
-## En cas de difficulté
+### En cas de difficulté
 
 | Symptôme | Action |
 | --- | --- |
@@ -27,7 +35,7 @@ Terminez les enregistrements en cours. Exécutez le nouvel **Installer.command**
 | Brave ne trouve pas la configuration | Rechargez l’extension depuis le chemin de l’étape 5. |
 | Le dossier de destination est refusé | Vérifiez que le disque est monté et accessible en écriture. Essayez **Saisir un chemin** avec `~/Downloads`. |
 
-## Désinstaller l’extension et arrêter le service
+### Désinstaller l’extension et arrêter le service
 
 Terminez les captures, puis supprimez **Vidéo Brave** dans `brave://extensions`. Pour arrêter le service du compte macOS, exécutez dans le Terminal :
 
