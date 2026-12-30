@@ -1,5 +1,11 @@
 # Installer Vidéo Brave sur macOS
 
+## Version 1.6.4
+
+Décompressez la distribution et lancez **Installer.command**. Quand le Terminal affiche **Connexion locale 1.6.4 vérifiée**, chargez le dossier installé dans Brave ou rechargez la carte existante. Pour les étapes détaillées, suivez le guide de cette version.
+
+[Guide complet 1.6.4](../VideoBrave-1.6.4/docs/INSTALLATION.md) · [Télécharger le ZIP d’installation](../VideoBrave-macOS-1.6.4.zip?raw=true)
+
 ## Version 1.5.1
 
 Pour une première installation, décompressez l’archive 1.5.1 puis lancez **Installer.command**. Si Vidéo Brave est déjà installée, terminez vos enregistrements avant de lancer l’installateur, puis rechargez l’extension dans Brave.

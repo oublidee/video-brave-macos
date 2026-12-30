@@ -1,0 +1,16 @@
+:root{color-scheme:dark;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f1f5fa;background:#06080b}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}main{max-width:850px;margin:auto;padding:20px clamp(14px,4vw,36px) 48px}
+header,.brand,.topline,.actions{display:flex;align-items:center;gap:10px}header,.topline{justify-content:space-between}header{padding-bottom:17px;border-bottom:1px solid #283844}small,#counts,#page{color:#aec2d0}
+.hero{padding:24px 2px 20px}.hero p{margin:0}#platform{color:#8ed4ff;font-weight:650}h1{font-size:clamp(24px,4vw,36px);line-height:1.15;letter-spacing:-.03em;margin:4px 0 6px}
+h2{font-size:17px;line-height:1.3;margin:0 0 9px}.topline h2{margin:0}.topline{margin-bottom:10px}
+.panel{padding:18px 20px;margin-bottom:12px;border:1px solid #31404c;background:#101419;border-radius:16px}
+.actions{flex-wrap:wrap}button,input{font:inherit}button{background:#1b2731;border:1px solid #485e70;color:#f1f7fa;border-radius:9px;padding:7px 12px;cursor:pointer}
+button:hover:enabled{background:#263e51}.accent,.accent:hover:enabled{background:#8ad0fc;color:#091720;border-color:#8ad0fc;font-weight:700}
+button:disabled{opacity:.48;cursor:default}:focus-visible{outline:2px solid #ffdc72;outline-offset:3px}
+p{margin:8px 0 0}.panel p{font-size:14px;color:#c0cfda;overflow-wrap:anywhere}#save{margin-top:10px}
+fieldset{border:0;padding:0;margin:0 0 10px}legend{color:#b4c8d7;font-size:13px;margin:2px 0}label{display:inline-flex;align-items:center;gap:6px;margin-right:12px}
+input[type="checkbox"]{accent-color:#8ad0fc;width:17px;height:17px;flex:none}#items{margin:12px 0}
+.media{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:2px 8px;padding:8px 0;border-bottom:1px solid #2b3943}
+.media label{font-size:12px;color:#b9cee0;grid-column:1/-1}.media input[type="text"]{grid-column:2;background:#090e13;color:#f2f6fa;border:1px solid #3c5262;border-radius:7px;padding:6px 8px;width:100%}
+#silent-choice{color:#ffe09a;display:flex;margin-top:8px}#feedback:not(:empty){color:#ffe09a}progress{margin-top:8px;max-width:100%;accent-color:#8ad0fc}
+#limit-settings{margin:12px 0 15px}#file-limit{width:7em;padding:5px 8px;border:1px solid #486174;border-radius:7px;background:#090e13;color:#f2f6fa}#file-limit:disabled{opacity:.55}#limit-note[data-warning]{color:#ffe09a}

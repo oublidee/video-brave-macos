@@ -1,41 +1,33 @@
 # Vidéo Brave pour macOS
 
-Téléchargez la vidéo YouTube ou TikTok en cours de lecture et enregistrez des directs en MP4 ou MKV. L’extension mémorise votre dossier de destination, y compris sur un disque externe. Son interface est en français.
+Vidéo Brave enregistre les vidéos, les photos et les directs de YouTube, TikTok et X.com dans le dossier de votre choix sur le Mac. L’extension propose les formats MP4 et MKV pour les vidéos et mémorise la destination, y compris sur un disque externe.
 
-**[Télécharger la version complète 1.5.1 pour macOS](./VideoBrave-macOS-1.5.1.zip?raw=true)**
+**[Télécharger Vidéo Brave 1.6.4 pour macOS](./VideoBrave-macOS-1.6.4.zip?raw=true)** · [Empreinte SHA-256](./VideoBrave-macOS-1.6.4.zip.sha256)
 
-L’archive contient l’extension, l’installateur macOS, les guides en français, les sources et les tests. Elle permet une première installation.
+## Installer ou mettre à jour
 
-## Installation rapide
+1. Décompressez l’archive, ouvrez le dossier **VideoBrave-1.6.4** et double-cliquez sur **Installer.command**. Si une version précédente est installée, terminez d’abord les transferts en cours.
+2. Attendez **Connexion locale 1.6.4 vérifiée**, puis ouvrez `brave://extensions` dans Brave.
+3. **Première installation** — Activez le mode développeur et cliquez sur **Charger l’extension non empaquetée**. Appuyez sur **⌘ ⇧ G**, collez `~/Library/Application Support/VideoBrave/Extension` et sélectionnez ce dossier.
+4. **Mise à jour** — Cliquez sur **↻** sur la carte Vidéo Brave. Rechargez les onglets des sites ouverts avec **⌘ R**, puis rouvrez le menu **↓**. Le bas du panneau indique **v1.6.4**.
 
-1. Décompressez le ZIP, ouvrez le dossier `VideoBrave-1.5.1` et double-cliquez sur `Installer.command`. Attendez le message **Connexion locale 1.5.1 vérifiée**.
-2. Ouvrez `brave://extensions` dans Brave. Activez le **Mode développeur**, puis cliquez sur **Charger l’extension non empaquetée**.
-3. Dans la fenêtre de sélection, appuyez sur **⌘ ⇧ G**, collez `~/Library/Application Support/VideoBrave/Extension` et validez. Épinglez **Vidéo Brave** dans le menu des extensions.
-4. Ouvrez une vidéo, cliquez sur l’icône **↓**, choisissez votre dossier et cliquez sur **Ajouter aux téléchargements**.
+L’installateur vérifie Python 3, yt-dlp, FFmpeg, FFprobe et Deno. Il utilise Homebrew lorsqu’une dépendance manque. [Guide d’installation et de dépannage](./VideoBrave-1.6.4/docs/INSTALLATION.md)
 
-L’installateur vérifie Python 3, yt-dlp, FFmpeg et Deno. Si un outil manque, il utilise Homebrew. Pour une mise à jour ou un dépannage, suivez le [guide d’installation](docs/INSTALLATION.md).
+## Télécharger les médias d’un profil
 
-## Choisir les langues ou enregistrer depuis le lecteur
+Ouvrez une chaîne YouTube ou un profil TikTok ou X.com, puis choisissez **↓ → Tous les médias de la chaîne… → Rechercher les médias**. Vous pouvez renommer les fichiers et les sélectionner sur plusieurs pages.
 
-Pour intégrer plusieurs langues dans un même fichier, ouvrez **Pistes audio et sous-titres → Analyser les pistes**. Cochez les bandes-son et les légendes proposées par la vidéo, puis choisissez les pistes à lire par défaut.
+- **X.com** — Une seule vignette peut représenter un album. Le catalogue lit les pièces de la publication et poursuit la recherche quand la suite du profil tarde à charger. Deux options permettent d’inclure les réponses et les republications.
+- **YouTube** — Le catalogue réunit les vidéos trouvées dans Brave et celles de l’index public de la chaîne. Les doublons sont regroupés par identifiant. Le titre reste modifiable.
+- **Maximum par lot** — La valeur initiale est de **100 fichiers**. Avec un maximum de 5, vous pouvez parcourir 200 résultats et en choisir cinq. Le réglage **Sans limite** permet de tout sélectionner. Brave mémorise votre choix.
 
-Si YouTube demande une confirmation d’âge, lancez d’abord la vidéo dans Brave et suivez les indications du lecteur. Une fois la lecture autorisée, cliquez sur **Enregistrer depuis le lecteur YouTube → Enregistrer la lecture**. Ce mode enregistre en temps réel à partir de la position actuelle, avec le son entendu et les sous-titres visibles dans l’image. [Notes de version 1.5.1](VideoBrave-1.5.1/docs/VERSION-1.5.1.md)
+Le menu permet aussi d’enregistrer la vidéo en cours, de choisir les pistes audio et les sous-titres disponibles sur YouTube ou TikTok et de gérer un direct avec **Terminer et garder**. L’accès aux publications dépend des pages que le site rend disponibles. [Mode d’emploi](./VideoBrave-1.6.4/docs/UTILISATION.md) · [Nouveautés et vérifications](./VideoBrave-1.6.4/docs/VERSION-1.6.4.md)
 
-## Vidéos et directs
+## Sources et versions précédentes
 
-| Contenu | Commande dans Brave |
-| --- | --- |
-| Vidéo YouTube ou Short | Ouvrez sa page puis cliquez sur **Ajouter aux téléchargements**. |
-| Vidéo du fil TikTok | Lancez la lecture puis ouvrez l’extension. Le lien de partage peut aussi être collé manuellement. |
-| YouTube en direct | Cliquez sur **Enregistrer le direct**. L’enregistrement démarre à son tour dans la file. |
-| TikTok LIVE | Cliquez sur **Enregistrer l’onglet LIVE TikTok**. La capture démarre immédiatement et inclut l’image et le son de cet onglet. |
+Le service s’exécute sur le Mac et communique avec Brave sur l’adresse locale `127.0.0.1`. La distribution contient l’extension, l’installateur, le service, les guides et les tests. Utilisez Vidéo Brave pour les contenus que vous êtes autorisé à enregistrer. [Sources de la 1.6.4](./VideoBrave-1.6.4/) · [Vérifier et reconstruire l’archive](./VideoBrave-1.6.4/docs/PUBLICATION.md)
 
-Pour conserver un direct, cliquez sur **Terminer et garder**. Retrouvez les réglages de qualité, les formats et les commandes de la file dans le [mode d’emploi](docs/UTILISATION.md).
-
-## Fichiers du projet
-
-Le [dossier de la version 1.5.1](VideoBrave-1.5.1/) contient les 34 fichiers de la distribution. L’empreinte SHA-256 du ZIP est `e168097d3a72a373dbb2949dfcc73a5734323084c0c240f9f82366357d0cc037`. [Fichier de vérification](VideoBrave-macOS-1.5.1.zip.sha256)
-
-La version 1.4 est également disponible. [Sources 1.4](VideoBrave-1.4/) · [ZIP 1.4](./VideoBrave-macOS-1.4.zip?raw=true)
-
-Le service vidéo s’exécute sur le Mac et communique avec Brave sur l’adresse locale 127.0.0.1. L’installation génère une configuration propre au compte macOS. Utilisez l’extension pour les contenus que vous êtes autorisé à enregistrer.
+| Version précédente | Sources | Installation |
+| --- | --- | --- |
+| 1.5.1 | [Dossier 1.5.1](./VideoBrave-1.5.1/) | [ZIP 1.5.1](./VideoBrave-macOS-1.5.1.zip?raw=true) |
+| 1.4 | [Dossier 1.4](./VideoBrave-1.4/) | [ZIP 1.4](./VideoBrave-macOS-1.4.zip?raw=true) |
