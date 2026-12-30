@@ -1,5 +1,11 @@
 # Utiliser Vidéo Brave sur macOS
 
+## Version 1.6.4
+
+Dans **↓ → Tous les médias de la chaîne…**, recherchez les publications puis choisissez les fichiers à enregistrer. Le maximum initial est de **100 fichiers par lot**. Vous pouvez le modifier ou choisir **Sans limite**. Les pages de résultats restent consultables après avoir atteint le maximum.
+
+[Guide complet 1.6.4](../VideoBrave-1.6.4/docs/UTILISATION.md) · [Télécharger le ZIP d’installation](../VideoBrave-macOS-1.6.4.zip?raw=true)
+
 ## Version 1.5.1
 
 Le guide 1.5.1 détaille le téléchargement de la vidéo en cours, les pistes audio et les sous-titres, l’enregistrement d’un direct et la capture d’une lecture autorisée dans YouTube.

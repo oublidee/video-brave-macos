@@ -1,0 +1,8 @@
+.DS_Store
+__MACOSX/
+__pycache__/
+*.pyc
+connexion.json
+etat-v1.1.json
+service.log
+.videobrave-*

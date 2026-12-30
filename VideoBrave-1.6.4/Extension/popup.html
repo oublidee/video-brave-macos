@@ -1,0 +1,48 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Vidéo Brave</title><link rel="stylesheet" href="style.css">
+<main><header><div class="mark" aria-hidden="true">↓</div><h1>Vidéo Brave</h1></header>
+<section class="settings"><h2 id="source-heading">Vidéo ouverte</h2><p id="page" aria-live="polite">Lecture de l’onglet…</p>
+<div id="x-card" hidden><img id="x-thumb" alt="" referrerpolicy="no-referrer" hidden><div><strong id="x-author"></strong><span id="x-kind"></span></div></div>
+<button type="button" id="x-detect" hidden>Actualiser la détection</button>
+<div id="x-session" hidden><button type="button" id="x-login" hidden>Se connecter sur X.com</button><button type="button" id="x-return" hidden>Reprendre la publication</button></div>
+<details id="paste"><summary>Coller un lien TikTok</summary><form id="linkform"><label for="share">Lien copié depuis Partager</label><input id="share" type="url" required><button>Utiliser ce lien</button></form></details>
+<label for="quality">Qualité vidéo</label><select id="quality"><option value="max">Meilleure disponible</option><option value="1080">Jusqu’à 1080p</option><option value="720">Jusqu’à 720p</option></select>
+<label for="format">Format du fichier</label><select id="format"><option value="mp4">MP4</option><option value="mkv">MKV</option></select>
+<details id="tracks-panel"><summary>Pistes audio et sous-titres <span id="tracks-badge">Automatique</span></summary>
+<p id="tracks-note" role="status">Audio de la plateforme, sans sous-titres ajoutés.</p>
+<button id="analyze-tracks" type="button" disabled>Analyser les pistes</button>
+<div id="tracks-options" hidden>
+  <fieldset><legend>Pistes audio à intégrer</legend><div class="track-list" id="audio-list"></div>
+  <label for="audio-default">Audio à lire en premier</label><select id="audio-default"></select></fieldset>
+  <fieldset><legend>Sous-titres à intégrer</legend>
+  <label for="sub-filter">Rechercher une langue</label><input id="sub-filter" type="search" placeholder="Français, anglais, fr-CA…">
+  <label for="sub-origin">Origine des sous-titres</label><select id="sub-origin"><option value="">Toutes</option><option value="source">Publication</option><option value="auto">Automatiques</option></select>
+  <div class="track-list" id="sub-list"></div><button id="more-subs" type="button" hidden>Afficher la suite</button>
+  <label for="sub-default">Sous-titre préféré</label><select id="sub-default"></select></fieldset>
+  <button id="reset-tracks" type="button">Revenir au téléchargement automatique</button>
+</div></details>
+<h3>Destination</h3><div class="destination"><span id="folder">Aucun dossier choisi</span><button id="choose">Choisir…</button></div>
+<details id="manual"><summary>Saisir un chemin</summary><form id="pathform"><label for="path">Chemin du dossier sur le Mac</label><input id="path" placeholder="~/Downloads" required><button>Enregistrer</button></form></details>
+<label for="filename">Nom du fichier</label><div class="file-name"><input id="filename" maxlength="80" autocomplete="off"><span id="extension">.mp4</span></div>
+<div id="x-schedule" hidden><label for="x-stop">Arrêt du direct</label><select id="x-stop"><option value="">À la fin du direct</option><option value="30">Après 30 minutes</option><option value="60">Après 1 heure</option><option value="custom">Après une durée…</option><option value="clock">À une heure précise…</option></select>
+<label id="x-mins-wrap" hidden>Durée en minutes<input id="x-mins" type="number" min="1" max="10080" value="30"></label>
+<label id="x-clock-wrap" hidden>Heure locale du prochain arrêt<input id="x-clock" type="time"></label></div>
+<button id="start" disabled>Télécharger</button><button id="live" disabled>● Enregistrer le direct</button><p id="capturehint" hidden>La capture inclut l’image et le son de cet onglet. Mets le lecteur en plein écran pour masquer le chat.</p>
+<details id="yt-playback" hidden><summary>Enregistrer depuis le lecteur YouTube</summary>
+<p>La vidéo doit jouer dans cet onglet. L’enregistrement commence à la position actuelle et dure le temps de la lecture. Choisis la langue et les sous-titres dans YouTube.</p>
+<button id="save-playback" type="button" disabled>Enregistrer la lecture</button></details>
+<div id="x-actions" hidden><button id="x-thread" type="button">Tous les médias du fil…</button>
+<details id="x-reader"><summary>Enregistrer depuis le lecteur X.com</summary><p>La capture reprend l’image et le son de l’onglet actuel à partir du clic. Garde la vidéo visible.</p><label class="check"><input id="x-as-live" type="checkbox">Ce lecteur diffuse un direct</label><button id="x-play" type="button">Enregistrer la lecture X.com</button></details></div>
+<section id="x-list" hidden aria-labelledby="x-list-title"><h3 id="x-list-title">Médias du fil</h3>
+<label for="x-limit">Maximum de fichiers par lot</label><input id="x-limit" type="number" min="1" step="1" value="100" inputmode="numeric">
+<label class="check"><input id="x-unlimited" type="checkbox">Sans limite</label>
+<label class="check"><input id="x-replies" type="checkbox" checked>Inclure les réponses des autres comptes</label>
+<button id="x-select-all" type="button">Tout sélectionner</button>
+<p id="x-count" role="status"></p><div id="x-items"></div>
+<button id="x-more" type="button">Chercher la suite du fil</button>
+<label for="x-sub">Sous-dossier facultatif</label><input id="x-sub" autocomplete="off" placeholder="Utiliser la destination choisie">
+<button id="x-save" class="primary" type="button">Télécharger</button></section>
+<div id="channel-tools" hidden><button type="button" id="open-channel">Tous les médias de la chaîne…</button><p class="detail" id="channel-hint"></p></div>
+</section>
+<output id="notice" aria-live="polite"></output>
+<header class="listhead"><h2>Téléchargements</h2><button id="clear" hidden>Effacer l’historique</button></header><div id="queue-controls" hidden><button id="queue-toggle" type="button">Pause</button><button id="show-skipped" type="button" hidden>À reprendre</button><span class="detail" id="queue-status" role="status"></span></div><div id="jobs"></div><button id="more-jobs" type="button" hidden>Afficher la suite</button><footer id="version"></footer></main>
+<dialog id="x-confirm"><h2>Vérifier la sélection</h2><p id="x-confirm-text"></p><form method="dialog"><button value="cancel">Annuler</button><button value="save" class="primary">Télécharger</button></form></dialog><script src="profiles.js"></script><script src="local-api.js"></script><script src="url.js"></script><script src="tracks.js"></script><script src="x-panel.js"></script><script src="popup.js"></script></html>

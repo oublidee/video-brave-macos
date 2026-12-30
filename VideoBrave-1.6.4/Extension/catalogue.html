@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Médias de la chaîne · Vidéo Brave</title><link rel="stylesheet" href="catalogue.css"></head>
+<body><main>
+<header><div class="brand"><img src="icone-48.png" width="32" height="32" alt=""><strong>Vidéo Brave</strong></div><small id="version"></small></header>
+<section class="hero"><p id="platform"></p><h1>Tous les médias de la chaîne</h1><p id="owner"></p></section>
+<section class="panel" aria-labelledby="scan-title"><h2 id="scan-title">Recherche sur le profil</h2>
+<fieldset id="x-options" hidden><legend>Inclure également</legend>
+<label><input id="replies" type="checkbox"> Les réponses du profil</label><label><input id="reposts" type="checkbox"> Les republications du profil</label></fieldset>
+<div class="actions"><button type="button" id="scan" class="accent">Rechercher les médias</button><button type="button" id="pause-scan" hidden>Pause</button><button type="button" id="end-scan" hidden>Terminer la recherche</button><button type="button" id="show-reader" hidden>Afficher l’onglet de lecture</button></div>
+<p id="scan-status" role="status">La recherche parcourt les rubriques du profil dans un onglet temporaire.</p><progress id="activity" hidden aria-label="Recherche des médias"></progress>
+<p id="source-status" hidden></p><p id="album-status" hidden></p>
+</section>
+<section class="panel" aria-labelledby="select-title"><div class="topline"><h2 id="select-title">Sélection</h2><span id="counts" aria-live="polite"></span></div>
+<fieldset id="limit-settings"><legend>Maximum de fichiers par lot</legend>
+<label for="file-limit">Fichiers <input id="file-limit" type="number" min="1" step="1" value="100" inputmode="numeric" aria-describedby="limit-note"></label>
+<label><input id="unlimited" type="checkbox"> Sans limite</label>
+<p id="limit-note" role="status"></p></fieldset>
+<div class="actions"><button id="all" type="button" disabled>Tout sélectionner</button><button id="none" type="button" disabled>Tout désélectionner</button></div>
+<div id="items"></div><div id="pager" class="actions" hidden><button id="prev" type="button">Précédent</button><span id="page"></span><button id="next" type="button">Suivant</button></div>
+</section>
+<section class="panel" aria-labelledby="output-title"><h2 id="output-title">Enregistrement</h2><p id="output">Lecture des réglages du Mac…</p>
+<label id="silent-choice" hidden><input id="silent" type="checkbox"> Enregistrer aussi les médias sélectionnés signalés sans son</label>
+<button id="save" class="accent" type="button" disabled>Télécharger</button><p id="feedback" role="status"></p></section>
+</main><script src="profiles.js"></script><script src="local-api.js"></script><script src="catalogue.js"></script></body></html>
