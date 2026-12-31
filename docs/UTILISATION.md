@@ -10,7 +10,7 @@ Dans **↓ → Tous les médias de la chaîne…**, recherchez les publications 
 
 Le guide 1.5.1 détaille le téléchargement de la vidéo en cours, les pistes audio et les sous-titres, l’enregistrement d’un direct et la capture d’une lecture autorisée dans YouTube.
 
-[Guide complet 1.5.1](../VideoBrave-1.5.1/docs/UTILISATION.md) · [Télécharger le ZIP d’installation](../VideoBrave-macOS-1.5.1.zip?raw=true)
+[Guide complet 1.5.1](https://github.com/oublidee/video-brave-macos/blob/v1.5.1/VideoBrave-1.5.1/docs/UTILISATION.md) · [Télécharger le ZIP d’installation](https://github.com/oublidee/video-brave-macos/releases/download/v1.5.1/VideoBrave-macOS-1.5.1.zip)
 
 ## Version 1.4
 

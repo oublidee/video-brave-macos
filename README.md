@@ -1,8 +1,8 @@
-# Vidéo Brave pour macOS
+# Vidéo Brave 1.6.4 pour macOS
 
 Vidéo Brave enregistre les vidéos, les photos et les directs de YouTube, TikTok et X.com dans le dossier de votre choix sur le Mac. L’extension propose les formats MP4 et MKV pour les vidéos et mémorise la destination, y compris sur un disque externe.
 
-**[Télécharger Vidéo Brave 1.6.4 pour macOS](./VideoBrave-macOS-1.6.4.zip?raw=true)** · [Empreinte SHA-256](./VideoBrave-macOS-1.6.4.zip.sha256)
+**[Télécharger Vidéo Brave 1.6.4 pour macOS](https://github.com/oublidee/video-brave-macos/releases/download/v1.6.4/VideoBrave-macOS-1.6.4.zip)** · [Empreinte SHA-256](./VideoBrave-macOS-1.6.4.zip.sha256)
 
 ## Installer ou mettre à jour
 
@@ -23,11 +23,6 @@ Ouvrez une chaîne YouTube ou un profil TikTok ou X.com, puis choisissez **↓ �
 
 Le menu permet aussi d’enregistrer la vidéo en cours, de choisir les pistes audio et les sous-titres disponibles sur YouTube ou TikTok et de gérer un direct avec **Terminer et garder**. L’accès aux publications dépend des pages que le site rend disponibles. [Mode d’emploi](./VideoBrave-1.6.4/docs/UTILISATION.md) · [Nouveautés et vérifications](./VideoBrave-1.6.4/docs/VERSION-1.6.4.md)
 
-## Sources et versions précédentes
+## Sources de la version 1.6.4
 
 Le service s’exécute sur le Mac et communique avec Brave sur l’adresse locale `127.0.0.1`. La distribution contient l’extension, l’installateur, le service, les guides et les tests. Utilisez Vidéo Brave pour les contenus que vous êtes autorisé à enregistrer. [Sources de la 1.6.4](./VideoBrave-1.6.4/) · [Vérifier et reconstruire l’archive](./VideoBrave-1.6.4/docs/PUBLICATION.md)
-
-| Version précédente | Sources | Installation |
-| --- | --- | --- |
-| 1.5.1 | [Dossier 1.5.1](./VideoBrave-1.5.1/) | [ZIP 1.5.1](./VideoBrave-macOS-1.5.1.zip?raw=true) |
-| 1.4 | [Dossier 1.4](./VideoBrave-1.4/) | [ZIP 1.4](./VideoBrave-macOS-1.4.zip?raw=true) |
